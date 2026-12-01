@@ -20,3 +20,16 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archives
+*.zip
+
+# Generated data
+data/cleaned/
+data/processed/
+
+# Trained models
+models/
