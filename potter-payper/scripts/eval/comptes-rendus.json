@@ -1,0 +1,213 @@
+[
+ {
+  "id": "al-noor-dubai",
+  "text": "Compte rendu de rendez-vous client — Maison Al Noor (Dubaï)\nInformations générales\n- Date : 25 novembre 2026\n- Lieu : bureaux de Maison Al Noor, Dubaï\n- Participants : Mme Salma Haddad (responsable développement produit), M. Karim Mansour (acheteur) ; côté nous : équipe commerciale Moyen-Orient\nContexte\nMaison Al Noor est une marque de soins corporels vendue en parfumerie et en grande distribution aux Émirats arabes unis. Ils préparent le lancement d’une lotion pour le corps au printemps 2027 et veulent remplacer le parfum de leur gamme actuelle.\nBesoins exprimés\n- Une fragrance fraîche et florale, autour de la fleur d’oranger et du jasmin.\n- Un fond légèrement ambré, mais rien de trop gourmand : la référence actuelle est jugée trop sucrée.\n- Une tenue d’au moins 8 heures sur la peau : c’est le principal reproche fait à la formule actuelle.\nContraintes\n- Budget formule : 135 €/kg maximum.\n- Volume prévu : 12 tonnes la première année.\nÉchéances\n- Échantillons attendus avant le 15 janvier : 3 propositions de 50 g.\n- Décision du comité produit fin janvier.\nProchaines étapes\n- Envoyer une proposition écrite avec une recommandation produit.\n- Préparer les échantillons.",
+  "expect": {
+   "categorie": "Soin corps",
+   "marche": "Émirats arabes unis",
+   "budget": 135,
+   "company": "Maison Al Noor",
+   "high": [
+    "frais",
+    "floral"
+   ],
+   "low": [
+    "gourmand"
+   ],
+   "notes": [
+    "fleur d’oranger",
+    "jasmin"
+   ],
+   "tenue": 8
+  }
+ },
+ {
+  "id": "bougie-lyon",
+  "text": "RDV 28/11 – Maison Ardoise, marque indépendante basée à Lyon.\nProjet : collection de bougies parfumées pour Noël prochain, vendue en France et en Belgique.\nIls veulent une ambiance boisée et chaleureuse, cèdre et santal, avec une pointe d'épices douces. Surtout rien de floral.\nPositionnement luxe, petites séries.",
+  "expect": {
+   "categorie": "Bougie parfumée",
+   "marche": "France",
+   "budget": null,
+   "company": "Maison Ardoise",
+   "high": [
+    "boise",
+    "oriental"
+   ],
+   "low": [
+    "floral"
+   ],
+   "notes": [
+    "cèdre",
+    "santal"
+   ]
+  }
+ },
+ {
+  "id": "boisson-lactee-dubai",
+  "text": "Compte rendu – rendez-vous du 3 décembre avec M. Karim Haddad, acheteur chez Délices du Levant (Dubaï).\nIls veulent relancer leur gamme de boissons lactées pour les Émirats et l'Arabie saoudite.\nLe client cherche un arôme gourmand, avec une touche orientale (cardamome, rose), mais pas trop sucré.\nPositionnement premium, budget autour de 30 €/kg. C'est un grand compte, décision attendue en février.",
+  "expect": {
+   "categorie": "Produit laitier",
+   "marche": "Émirats arabes unis",
+   "budget": 30,
+   "company": "Délices du Levant",
+   "high": [
+    "gourmand",
+    "oriental"
+   ],
+   "notes": [
+    "cardamome",
+    "rose"
+   ]
+  }
+ },
+ {
+  "id": "deo-sao-paulo",
+  "text": "Visite chez Fuerte Cosméticos à São Paulo, marque indépendante. Projet de déodorant homme pour le Brésil et le Mexique : ils veulent un parfum ambré, cuir et tabac, avec une tenue de 48 heures. Positionnement premium, budget 20 €/kg. Échantillons attendus en mars.",
+  "expect": {
+   "categorie": "Soin corps",
+   "marche": "Brésil",
+   "budget": 20,
+   "company": "Fuerte Cosméticos",
+   "high": [
+    "oriental"
+   ],
+   "tenue": 48
+  }
+ },
+ {
+  "id": "energie-lagos",
+  "text": "Rendez-vous du 20 novembre avec Boissons Kora, distributeur basé à Lagos (Nigeria). Ils veulent une boisson énergisante gazeuse au gingembre et piment doux, très intense, pour l'Afrique de l'Ouest. Positionnement entrée de gamme, budget 7 €/kg maximum. Lancement prévu en juin 2027.",
+  "expect": {
+   "categorie": "Boisson",
+   "marche": null,
+   "budget": 7,
+   "company": "Boissons Kora",
+   "notes": [
+    "gingembre"
+   ]
+  }
+ },
+ {
+  "id": "edp-shanghai",
+  "text": "Rendez-vous du 14 novembre avec Mme Lin Chen, directrice marketing de Lumière Cosmetics, à Shanghai. Ils préparent le lancement d’une eau de parfum pour le printemps prochain. La cible veut un parfum frais mais chaleureux, qu’on peut porter au bureau. Mme Chen insiste : un gourmand, oui, mais peu sucré, car leur référence actuelle est jugée écœurante. Elle cherche quelque chose d’élégant, avec une tenue d’au moins six heures. Côté budget, le plafond évoqué est de 45 €/kg pour la formule. Elle a aussi parlé d’un sillage « poudré », à creuser au prochain échange.",
+  "expect": {
+   "categorie": "Eau de parfum",
+   "marche": "Chine",
+   "budget": 45,
+   "company": "Lumière Cosmetics",
+   "high": [
+    "frais"
+   ],
+   "tenue": 6
+  }
+ },
+ {
+  "id": "lessive-osaka",
+  "text": "Réunion du 2 décembre avec Sakura Home, à Osaka. Ils lancent une nouvelle lessive liquide pour le Japon. Ils veulent un parfum propre et frais, avec des notes de yuzu et de thé vert, très discret sur le linge. Le prix actuel de leur fournisseur est de 9 €/kg ; ils visent entre 10 et 12 €/kg pour la nouvelle formule.",
+  "expect": {
+   "categorie": "Lessive et entretien",
+   "marche": "Japon",
+   "budget": 12,
+   "company": "Sakura Home",
+   "high": [
+    "frais"
+   ],
+   "notes": [
+    "yuzu",
+    "thé vert"
+   ]
+  }
+ },
+ {
+  "id": "bonbons-guadalajara",
+  "text": "Visite chez Dulces Lupita à Guadalajara. Ils développent des bonbons acidulés à la mangue avec une pointe de piment pour le marché mexicain. Profil fruité et frais, pas trop sucré. Budget de 15 euros le kilo pour l'arôme. Décision du directeur général en janvier.",
+  "expect": {
+   "categorie": "Confiserie",
+   "marche": "Mexique",
+   "budget": 15,
+   "company": "Dulces Lupita",
+   "high": [
+    "frais"
+   ]
+  }
+ },
+ {
+  "id": "shampoing-munich",
+  "text": "Échange avec Haarwerk (Munich) pour un shampoing réparateur vendu en Allemagne. Pas de note gourmande : ils veulent plutôt un floral poudré, iris et violette. Budget max 25 €/kg. Le parfum doit rester sur les cheveux au moins 10 heures.",
+  "expect": {
+   "categorie": "Capillaire",
+   "marche": "Allemagne",
+   "budget": 25,
+   "company": "Haarwerk",
+   "high": [
+    "floral"
+   ],
+   "low": [
+    "gourmand"
+   ],
+   "notes": [
+    "iris",
+    "violette"
+   ],
+   "tenue": 10
+  }
+ },
+ {
+  "id": "yaourt-chicago",
+  "text": "Rendez-vous avec Brightside Foods à Chicago : yaourt à boire vanille-caramel pour les États-Unis, très gourmand et onctueux. Budget 18€/kg. Lancement prévu en septembre 2027.",
+  "expect": {
+   "categorie": "Produit laitier",
+   "marche": "États-Unis",
+   "budget": 18,
+   "company": "Brightside Foods",
+   "high": [
+    "gourmand"
+   ],
+   "notes": [
+    "vanille",
+    "caramel"
+   ]
+  }
+ },
+ {
+  "id": "bougie-milan-negation",
+  "text": "Client Bella Casa (Milan) : nouvelle bougie parfumée pour l'Italie. Surtout pas de vanille, rien de sucré ni de gourmand. Ils veulent du frais et du vert : menthe et eucalyptus. Budget 40 €/kg.",
+  "expect": {
+   "categorie": "Bougie parfumée",
+   "marche": "Italie",
+   "budget": 40,
+   "company": "Bella Casa",
+   "high": [
+    "frais"
+   ],
+   "low": [
+    "gourmand"
+   ],
+   "notes": [
+    "menthe",
+    "eucalyptus"
+   ],
+   "notNotes": [
+    "vanille"
+   ]
+  }
+ },
+ {
+  "id": "edt-paris-fourchette",
+  "text": "RDV avec Atelier Nuit, maison de parfum parisienne : une eau de toilette pour la France, floral boisé, rose et patchouli. Budget entre 80 et 90 €/kg. Ils comparent avec un concurrent.",
+  "expect": {
+   "categorie": "Eau de toilette",
+   "marche": "France",
+   "budget": 90,
+   "company": "Atelier Nuit",
+   "high": [
+    "floral",
+    "boise"
+   ],
+   "notes": [
+    "rose",
+    "patchouli"
+   ]
+  }
+ }
+]
