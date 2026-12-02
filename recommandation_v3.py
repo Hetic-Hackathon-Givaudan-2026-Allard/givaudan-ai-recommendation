@@ -165,7 +165,8 @@ def recommander(
     produits = charger_produits()
 
     produits = produits[
-        produits["product_type"] == univers
+    (produits["product_type"] == univers) &
+    (produits["is_active"] == True)
     ].copy()
 
     if produits.empty:

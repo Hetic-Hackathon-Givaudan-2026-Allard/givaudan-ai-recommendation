@@ -17,7 +17,8 @@ from pydantic.json_schema import SkipJsonSchema
 
 import config
 import rag
-from recommandation_v2 import recommander
+from recommandation_v2_comparaison import recommander as recommander_avant_ml
+from recommandation_v3 import recommander as recommander_apres_ml
 
 
 logger = logging.getLogger(__name__)
@@ -73,7 +74,7 @@ async def gerer_erreur_validation(
     request: Request,
     exc: RequestValidationError
 ):
-    if request.url.path != "/ask":
+    if request.url.path not in ("/ask", "/ask/v2"):
         return await request_validation_exception_handler(
             request,
             exc
@@ -443,10 +444,7 @@ class ReponseSansCorrespondance(BaseModel):
     message: str
 
 
-@app.post(
-    "/ask",
-    response_model=ReponseSucces | ReponseSansCorrespondance,
-    responses={
+REPONSES_RECOMMANDATION = {
         200: {
             "description": "Recommandation ou absence de correspondance",
             "content": {
@@ -523,27 +521,24 @@ class ReponseSansCorrespondance(BaseModel):
                 }
             }
         }
-    },
-    tags=["Recommandation produits"]
-)
-def recommend(req: DemandeRecommandation):
-    """Recommande un produit selon le besoin du client."""
+}
+
+def construire_reponse(req: DemandeRecommandation, moteur, utilise_categorie: bool):
 
     preferences = req.preferences.model_dump()
 
-    preferences["bienetre"] = preferences.pop("bien_etre")
-
     try:
-        resultats = recommander(
+        resultats = moteur(
             univers=req.product_type,
             preferences=preferences,
             top_k=1,
-            brief=req.brief
+            brief=req.brief,
+            product_category=req.product_category
         )
 
-    except OSError:
+    except (OSError, ValueError, EOFError, ImportError, KeyError):
         logger.exception(
-            "Le catalogue de recommandation est inaccessible."
+            "Les ressources du moteur de recommandation sont indisponibles."
         )
 
         return JSONResponse(
@@ -580,7 +575,7 @@ def recommend(req: DemandeRecommandation):
             "par cette version du moteur."
         )
 
-    if req.product_category is not None:
+    if req.product_category is not None and not utilise_categorie:
         limitations.append(
             "La catégorie de produit renseignée n’est pas exploitée "
             "par cette version du moteur."
@@ -606,3 +601,25 @@ def recommend(req: DemandeRecommandation):
             "limitations": limitations
         }
     }
+
+
+@app.post(
+    "/ask",
+    response_model=ReponseSucces | ReponseSansCorrespondance,
+    responses=REPONSES_RECOMMANDATION,
+    tags=["Recommandation produits"]
+)
+def recommend(req: DemandeRecommandation):
+    """Recommande un produit avant Machine Learning."""
+    return construire_reponse(req, recommander_avant_ml, False)
+
+
+@app.post(
+    "/ask/v2",
+    response_model=ReponseSucces | ReponseSansCorrespondance,
+    responses=REPONSES_RECOMMANDATION,
+    tags=["Recommandation produits"]
+)
+def recommend_v2(req: DemandeRecommandation):
+    """Recommande un produit avec le modèle Machine Learning."""
+    return construire_reponse(req, recommander_apres_ml, True)
