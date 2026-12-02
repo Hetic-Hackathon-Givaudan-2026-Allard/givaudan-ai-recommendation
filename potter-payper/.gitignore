@@ -1,0 +1,6 @@
+# Bases SQLite reconstruites localement
+data/base.db*
+data/historique.db*
+data/archives/
+# Configuration SearXNG avec clé secrète (copier settings.example.yml)
+docker/searxng/settings.yml
