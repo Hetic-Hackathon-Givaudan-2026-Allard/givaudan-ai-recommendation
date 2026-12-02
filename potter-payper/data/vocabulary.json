@@ -1,0 +1,81 @@
+{
+  "dimensions": {
+    "d1": "Fraîcheur",
+    "d2": "Chaleur",
+    "d3": "Douceur",
+    "d4": "Tenue",
+    "d5": "Discrétion"
+  },
+  "terms": [
+    {
+      "id": "frais-chaleureux",
+      "term": "frais mais chaleureux",
+      "variants": ["frais mais chaleureux", "fraîche mais chaleureuse", "frais et chaleureux"],
+      "dimension": "d2",
+      "weights": { "d1": 0.6, "d2": 1 }
+    },
+    {
+      "id": "frais",
+      "term": "frais",
+      "variants": ["frais", "fraîche", "fraîcheur"],
+      "dimension": "d1",
+      "weights": { "d1": 1 }
+    },
+    {
+      "id": "chaleureux",
+      "term": "chaleureux",
+      "variants": ["chaleureux", "chaleureuse", "chaud", "chaude"],
+      "dimension": "d2",
+      "weights": { "d2": 1 }
+    },
+    {
+      "id": "gourmand",
+      "term": "gourmand",
+      "variants": ["gourmand", "gourmande", "gourmandise"],
+      "dimension": "d3",
+      "weights": { "d3": 1, "d2": 0.4 }
+    },
+    {
+      "id": "peu-sucre",
+      "term": "peu sucré",
+      "variants": ["peu sucré", "pas trop sucré", "moins sucré"],
+      "dimension": "d3",
+      "weights": { "d3": 0.6, "d5": 0.4 }
+    },
+    {
+      "id": "doux",
+      "term": "doux",
+      "variants": ["doux", "douce", "douceur"],
+      "dimension": "d3",
+      "weights": { "d3": 1 }
+    },
+    {
+      "id": "elegant",
+      "term": "élégant",
+      "variants": ["élégant", "élégante", "élégance"],
+      "dimension": "d5",
+      "weights": { "d5": 0.8, "d4": 0.2 }
+    },
+    {
+      "id": "discret",
+      "term": "discret",
+      "variants": ["discret", "discrète", "au bureau"],
+      "dimension": "d5",
+      "weights": { "d5": 1 }
+    },
+    {
+      "id": "tenue",
+      "term": "longue tenue",
+      "variants": ["longue tenue", "tenue", "tient longtemps", "qui tient"],
+      "dimension": "d4",
+      "weights": { "d4": 1 }
+    },
+    {
+      "id": "sillage-leger",
+      "term": "sillage léger",
+      "variants": ["sillage léger", "léger", "légère"],
+      "dimension": "d5",
+      "weights": { "d5": 0.6, "d1": 0.3 }
+    }
+  ]
+}
