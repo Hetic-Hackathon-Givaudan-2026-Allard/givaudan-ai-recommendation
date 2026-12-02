@@ -1,0 +1,31 @@
+# Configuration SearXNG pour Potter Payper (usage interne, local).
+use_default_settings: true
+
+server:
+  secret_key: "CHANGEZ-MOI"  # openssl rand -hex 32
+  limiter: false
+  image_proxy: false
+  public_instance: false
+
+search:
+  safe_search: 0
+  default_lang: "fr"
+  formats:
+    - html
+    - json
+
+ui:
+  default_locale: "fr"
+
+# Plusieurs moteurs pour répartir la charge (un moteur seul finit par bloquer : CAPTCHA, « trop de requêtes »).
+engines:
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: google
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: yahoo
+    disabled: false
