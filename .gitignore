@@ -1,35 +1,36 @@
-# Environnement virtuel
 .venv/
 venv/
 env/
 
-# Base vectorielle (régénérée avec ingest.py)
 chroma_db/
 
-# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 
-# Variables d'environnement locales
 .env
 
-# IDE / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# Jupyter
 .ipynb_checkpoints/
+.virtual_documents/
+anaconda_projects/
+Untitled.ipynb
 
-# Archives
 *.zip
 
-# Generated data
-data/cleaned/
+data/cleaned/*
+!data/cleaned/produits.csv
+
 data/processed/
 
-# Trained models
-models/
+models/*
+!models/features.pkl
+!models/features_sans_categorie.pkl
+!models/model_recommandation.pkl
+!models/model_sans_categorie.pkl
+!models/tfidf.pkl
