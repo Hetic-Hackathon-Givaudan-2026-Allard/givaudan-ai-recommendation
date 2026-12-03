@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from validation_brief import extraire_familles
 import joblib
 import numpy as np
 import pandas as pd
@@ -168,7 +168,12 @@ def recommander(
     (produits["product_type"] == univers) &
     (produits["is_active"] == True)
     ].copy()
+    familles = extraire_familles(brief, produits)
 
+    if familles:
+        produits = produits[
+            produits["family"].isin(familles)
+        ].copy()
     if produits.empty:
         return []
 

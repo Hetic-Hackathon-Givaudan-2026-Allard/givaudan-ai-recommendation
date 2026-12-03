@@ -4,7 +4,13 @@ Lancement :
     uvicorn api:app --reload
 Swagger : http://localhost:8000/docs
 """
-
+from validation_brief import (
+    verifier_reference,
+    verifier_famille,
+    verifier_perimetre,
+    verifier_ambiguite
+)
+from recommandation_v3 import charger_produits
 from typing import Literal
 import logging
 
@@ -525,9 +531,46 @@ REPONSES_RECOMMANDATION = {
 
 def construire_reponse(req: DemandeRecommandation, moteur, utilise_categorie: bool):
 
+    
     preferences = req.preferences.model_dump()
 
     try:
+
+        if moteur is recommander_apres_ml:
+
+            produits = charger_produits()
+
+            erreur = verifier_reference(
+                req.brief,
+                produits
+            )
+
+            if not erreur:
+                erreur = verifier_famille(
+                    req.brief,
+                    produits
+                )
+
+            if not erreur:
+                erreur = verifier_perimetre(
+                    req.brief,
+                    produits
+                )
+
+            if not erreur:
+                erreur = verifier_ambiguite(
+                    req.brief,
+                    produits,
+                    req.product_category
+                )
+
+            if erreur:
+                return {
+                    "status": "no_match",
+                    "recommendation": None,
+                    "message": erreur
+                }
+
         resultats = moteur(
             univers=req.product_type,
             preferences=preferences,
